@@ -32,7 +32,7 @@ export default function Nav({ isDark, onToggleTheme, onOpenPalette }: Props) {
           href="#top"
           onClick={go('top')}
           aria-label="VJ — Vaishnav Jois, back to top"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-sm font-semibold text-background"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-sm font-semibold text-background"
         >
           VJ
         </a>
@@ -64,7 +64,7 @@ export default function Nav({ isDark, onToggleTheme, onOpenPalette }: Props) {
             aria-label={`Open command menu, ${mod} K`}
             aria-keyshortcuts={isMac() ? 'Meta+K' : 'Control+K'}
             aria-haspopup="dialog"
-            className="hidden h-9 items-center gap-2 rounded-lg border border-border bg-muted/60 px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:flex"
+            className="hidden h-11 items-center gap-2 rounded-lg border border-border bg-muted/60 px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:flex"
           >
             <Command className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="font-medium">{mod} K</span>
@@ -74,7 +74,7 @@ export default function Nav({ isDark, onToggleTheme, onOpenPalette }: Props) {
             onClick={onOpenPalette}
             aria-label="Open menu"
             aria-haspopup="dialog"
-            className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:hidden"
           >
             <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
@@ -82,7 +82,7 @@ export default function Nav({ isDark, onToggleTheme, onOpenPalette }: Props) {
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="grid h-11 w-11 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             {isDark ? <Sun className="h-[18px] w-[18px]" aria-hidden="true" /> : <Moon className="h-[18px] w-[18px]" aria-hidden="true" />}
           </button>

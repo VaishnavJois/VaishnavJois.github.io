@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CornerDownLeft, Search } from 'lucide-react'
+import { CornerDownLeft, Search, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -24,6 +24,7 @@ export default function CommandPalette({ open, onClose, commands }: Props) {
   const [index, setIndex] = useState(0)
   const [status, setStatus] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -87,6 +88,13 @@ export default function CommandPalette({ open, onClose, commands }: Props) {
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Tab') {
+      e.preventDefault()
+      const next = document.activeElement === inputRef.current ? closeRef.current : inputRef.current
+      next?.focus()
+      return
+    }
+    if (e.target !== inputRef.current) return
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       setIndex((i) => (filtered.length ? (i + 1) % filtered.length : 0))
@@ -96,8 +104,6 @@ export default function CommandPalette({ open, onClose, commands }: Props) {
     } else if (e.key === 'Enter') {
       e.preventDefault()
       void execute(filtered[index])
-    } else if (e.key === 'Tab') {
-      e.preventDefault() // keep focus inside the dialog
     }
   }
 
@@ -119,7 +125,6 @@ export default function CommandPalette({ open, onClose, commands }: Props) {
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
             ref={inputRef}
-            autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             role="combobox"
@@ -130,9 +135,11 @@ export default function CommandPalette({ open, onClose, commands }: Props) {
             placeholder="Jump to a section or run an action…"
             autoComplete="off"
             spellCheck={false}
-            className="h-14 w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+            className="h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
           />
-          <kbd className="hidden rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:block">esc</kbd>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="Close command menu" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground">
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
 
         <div id="cmd-list" role="listbox" aria-label="Commands" className="max-h-[50vh] overflow-y-auto p-2">

@@ -16,7 +16,11 @@ const dot: Record<Provider, string> = {
 export default function Certifications() {
   const [filter, setFilter] = useState<Filter>('All')
   const counts = countBy(CREDENTIALS, (c) => c.provider)
-  const shown = filter === 'All' ? CREDENTIALS : CREDENTIALS.filter((c) => c.provider === filter)
+  const ordered = [...CREDENTIALS].sort((a, b) => {
+    const priority = (c: typeof a) => c.name === 'AWS Certified Solutions Architect – Associate' ? 0 : c.type === 'Certification' ? 1 : 2
+    return priority(a) - priority(b)
+  })
+  const shown = filter === 'All' ? ordered : ordered.filter((c) => c.provider === filter)
   const filters: Filter[] = ['All', ...PROVIDERS]
 
   return (
@@ -41,7 +45,7 @@ export default function Certifications() {
                     aria-pressed={filter === f}
                     onClick={() => setFilter(f)}
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
+                      'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                       filter === f
                         ? 'border-accent bg-accent text-background'
                         : 'border-border bg-card/60 text-muted-foreground hover:border-accent/60 hover:text-foreground',
@@ -60,16 +64,16 @@ export default function Certifications() {
           Showing {shown.length} of {CREDENTIALS.length} credentials
         </p>
 
-        <ul key={filter} className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <ul key={filter} className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {shown.map((c, i) => (
             <li key={c.href} className="pop-in" style={{ '--d': `${i * 45}ms` } as React.CSSProperties}>
               <a
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group surface spotlight flex h-full flex-col p-3 transition-transform duration-300 hover:-translate-y-1.5 sm:p-4"
+                className="group surface spotlight flex h-full items-center gap-3 p-3 transition-transform sm:flex-col sm:items-stretch sm:gap-0 duration-300 hover:-translate-y-1.5 sm:p-4"
               >
-                <span className="relative grid aspect-square place-items-center rounded-xl bg-linear-to-b from-foreground/[0.07] to-transparent p-4 sm:aspect-[5/4] sm:p-5">
+                <span className="relative grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-linear-to-b from-foreground/[0.07] to-transparent p-2 sm:h-auto sm:w-auto sm:aspect-[5/4] sm:p-5">
                   <img
                     src={c.src}
                     alt=""
@@ -82,10 +86,10 @@ export default function Certifications() {
                     className="h-full max-h-[150px] w-full max-w-[150px] object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.35)] transition-transform duration-500 group-hover:-rotate-3"
                   />
                 </span>
-                <span className="mt-4 flex flex-1 flex-col px-1">
+                <span className="flex min-w-0 flex-1 flex-col px-1 sm:mt-4">
                   <span className="text-sm font-medium leading-snug sm:text-[15px]">{c.name}</span>
-                  <span className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1.5">
+                  <span className="mt-auto flex items-center justify-between gap-2 pt-3 sm:pt-4 text-xs text-muted-foreground">
+                    <span className="inline-flex min-w-0 items-center gap-1.5">
                       <span className={cn('h-1.5 w-1.5 rounded-full', dot[c.provider])} aria-hidden="true" />
                       {c.provider} · {c.type}
                     </span>
