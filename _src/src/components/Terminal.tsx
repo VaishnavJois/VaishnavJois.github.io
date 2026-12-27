@@ -8,14 +8,10 @@ interface Line {
 
 // Static on purpose: decorative typing must never delay when real content appears.
 const LINES: Line[] = [
-  { kind: 'cmd', text: 'whoami' },
-  { kind: 'out', text: 'Vaishnav Jois' },
   { kind: 'cmd', text: 'cat now.txt' },
   { kind: 'out', text: 'learning → terraform · git · github' },
   { kind: 'cmd', text: 'ls credentials | wc -l' },
   { kind: 'out', text: String(CREDENTIALS.length) },
-  { kind: 'cmd', text: 'echo $STATUS' },
-  { kind: 'out', text: 'open to new opportunities', ok: true },
   { kind: 'cmd', text: '' },
 ]
 
@@ -28,7 +24,7 @@ export default function Terminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-accent-2/80" />
         <span className="ml-2 text-xs text-muted-foreground">vaishnav@cloud — ~</span>
       </div>
-      <div className="min-h-[13.5rem] space-y-1 px-4 py-4 sm:px-5">
+      <div className="space-y-1 px-4 py-4 sm:px-5">
         {LINES.map((line, i) => (
           <p key={i} className={line.kind === 'cmd' ? 'text-foreground' : line.ok ? 'text-accent-2' : 'text-muted-foreground'}>
             <span className={line.kind === 'cmd' ? 'mr-2 select-none text-accent' : 'mr-2 select-none opacity-0'}>$</span>

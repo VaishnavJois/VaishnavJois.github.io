@@ -1,15 +1,16 @@
-import { ArrowDown, Mail } from 'lucide-react'
-import { EMAIL } from '@/data'
+import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react'
+import { CREDENTIALS, EMAIL } from '@/data'
 import { cn, isMac, scrollToId } from '@/lib/utils'
 import DevCard from './DevCard'
 import Terminal from './Terminal'
 
 export default function Hero() {
   const mod = isMac() ? '⌘' : 'Ctrl'
+  const featuredCredential = CREDENTIALS.find((credential) => credential.name === 'AWS Certified Solutions Architect – Associate')
 
   return (
-    <section id="top" className="relative px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 lg:pt-44">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-12 lg:gap-10">
+    <section id="top" className="relative px-4 pb-16 pt-24 sm:px-6 sm:pt-32 lg:px-8 lg:pb-24 lg:pt-36">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <p className="rise inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 py-1.5 pl-3 pr-4 text-sm font-medium text-foreground">
             <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -19,16 +20,35 @@ export default function Hero() {
             Open to new opportunities
           </p>
 
-          <h1 className="rise mt-7 text-[clamp(3.25rem,9.5vw,7.25rem)] font-semibold leading-[0.95] tracking-[-0.05em]" style={{ '--d': '60ms' } as React.CSSProperties}>
+          <h1 className="rise mt-5 text-[clamp(3rem,8.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]" style={{ '--d': '60ms' } as React.CSSProperties}>
             <span className="block">Vaishnav</span>
             <span className="block text-muted-foreground">Jois</span>
           </h1>
 
-          <p className="rise mt-7 max-w-xl text-xl text-muted-foreground sm:text-2xl" style={{ '--d': '120ms' } as React.CSSProperties}>
-            <span className="text-foreground">Cloud</span> &amp; <span className="text-foreground">Open-Source</span> Enthusiast — building skills across Azure, AWS and Google Cloud.
+          <p className="rise mt-6 max-w-xl text-xl leading-snug text-foreground sm:text-2xl" style={{ '--d': '120ms' } as React.CSSProperties}>
+            Cloud operations &amp; open source
           </p>
 
-          <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ '--d': '180ms' } as React.CSSProperties}>
+          <p className="rise mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg" style={{ '--d': '140ms' } as React.CSSProperties}>
+            AWS infrastructure, Linux troubleshooting and cloud automation. Learning Terraform and exploring Azure and Google Cloud.
+          </p>
+
+          {featuredCredential && (
+            <a
+              href={featuredCredential.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rise mt-4 inline-flex min-h-11 items-center gap-3 rounded-lg text-sm font-medium text-foreground hover:text-accent"
+              style={{ '--d': '160ms' } as React.CSSProperties}
+            >
+              <img src={featuredCredential.src} alt="" width="36" height="36" className="h-9 w-9 shrink-0 object-contain" />
+              <span>{featuredCredential.name}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <span className="sr-only"> (verify on Credly, opens in a new tab)</span>
+            </a>
+          )}
+
+          <div className="rise mt-6 flex flex-wrap items-center gap-3" style={{ '--d': '180ms' } as React.CSSProperties}>
             <a
               href="#certifications"
               onClick={(e) => {
@@ -59,7 +79,7 @@ export default function Hero() {
             <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground">K</kbd> to jump anywhere.
           </p>
 
-          <div className="rise mt-10 max-w-xl" style={{ '--d': '260ms' } as React.CSSProperties}>
+          <div className="rise mt-7 max-w-xl" style={{ '--d': '260ms' } as React.CSSProperties}>
             <Terminal />
           </div>
         </div>
